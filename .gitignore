@@ -1,0 +1,7 @@
+node_modules/
+dist/
+*.zip
+test-mock.html
+store-screenshots.html
+screenshot-*.png
+.DS_Store
