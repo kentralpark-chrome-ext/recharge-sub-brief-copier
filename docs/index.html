@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Recharge Admin - Subscriptions (Certification Demo)</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: #f3f4f6;
+      color: #111827;
+      display: flex;
+      min-height: 100vh;
+    }
+    .sidebar {
+      width: 220px;
+      background: #0f172a;
+      color: #e2e8f0;
+      padding: 20px 14px;
+      flex-shrink: 0;
+    }
+    .brand {
+      font-size: 16px;
+      font-weight: 800;
+      color: #38bdf8;
+      margin-bottom: 24px;
+    }
+    .nav-item {
+      padding: 9px 12px;
+      border-radius: 6px;
+      font-size: 13px;
+      margin-bottom: 4px;
+      color: #cbd5e1;
+    }
+    .nav-item.active {
+      background: #1e293b;
+      color: #ffffff;
+      font-weight: 600;
+    }
+    .main {
+      flex: 1;
+      padding: 24px 32px;
+      max-width: 1120px;
+    }
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 18px;
+    }
+    .header h1 {
+      margin: 0;
+      font-size: 22px;
+      font-weight: 700;
+    }
+    .demo-banner {
+      background: #eff6ff;
+      border: 1px solid #93c5fd;
+      color: #1e3a8a;
+      padding: 10px 14px;
+      border-radius: 8px;
+      font-size: 13px;
+      margin-bottom: 14px;
+    }
+    .card {
+      background: #ffffff;
+      border: 1px solid #e5e7eb;
+      border-radius: 10px;
+      padding: 16px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+    }
+    table.recharge-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+    table.recharge-table th {
+      text-align: left;
+      padding: 10px 12px;
+      background: #f9fafb;
+      border-bottom: 1px solid #e5e7eb;
+      color: #4b5563;
+      font-weight: 600;
+    }
+    table.recharge-table td {
+      padding: 11px 12px;
+      border-bottom: 1px solid #f3f4f6;
+    }
+    .badge {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 600;
+    }
+    .badge-cancelled { background: #fee2e2; color: #991b1b; }
+    .badge-active { background: #dcfce7; color: #166534; }
+    .badge-upcoming { background: #dbeafe; color: #1e40af; }
+    .pagination {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 14px;
+      padding-top: 10px;
+      border-top: 1px solid #e5e7eb;
+      font-size: 13px;
+    }
+    .page-btns { display: flex; gap: 8px; }
+    .page-btn {
+      padding: 6px 12px;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      background: #ffffff;
+      cursor: pointer;
+      font-weight: 600;
+    }
+    .page-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+  </style>
+</head>
+<body>
+  <aside class="sidebar">
+    <div class="brand">Recharge Admin</div>
+    <div class="nav-item">Dashboard</div>
+    <div class="nav-item active">Subscriptions</div>
+    <div class="nav-item">Upcoming Orders</div>
+    <div class="nav-item">Customers</div>
+  </aside>
+  <main class="main">
+    <div class="header">
+      <h1>Subscriptions &amp; Upcoming Orders</h1>
+    </div>
+    <div class="demo-banner">
+      <strong>Certification Sandbox View:</strong> Use the injected <em>Subs Bulk Exporter</em> toolbar directly above the table below to filter by status and bulk-collect rows across all 3 pages as TSV or CSV.
+    </div>
+    <div class="card">
+      <div id="table-mount"></div>
+      <nav class="pagination" aria-label="Pagination">
+        <span id="page-indicator">Page 1 of 3 (9 subscriptions)</span>
+        <div id="page-controls" class="page-btns"></div>
+      </nav>
+    </div>
+  </main>
+  <script>
+    const PAGES = [
+      [
+        { id: 'SUB-1001', customer: 'Emily Carter', email: 'emily.carter@example.com', product: 'Daily Greens Powder (30 Servings)', status: 'Cancelled', freq: 'Every 30 days', nextDate: '-', price: '$49.00' },
+        { id: 'SUB-1002', customer: 'Marcus Vance', email: 'marcus.v@example.org', product: 'Electrolyte Hydration Pack', status: 'Active', freq: 'Every 14 days', nextDate: '2026-12-05', price: '$29.50' },
+        { id: 'SUB-1003', customer: 'Sophia Lin', email: 'sophia.lin@example.net', product: 'Collagen Peptides Bundle', status: 'Upcoming', freq: 'Every 30 days', nextDate: '2026-12-02', price: '$1,250.00' }
+      ],
+      [
+        { id: 'SUB-1004', customer: 'Daniel Brooks', email: 'dbrooks@example.com', product: 'Organic Matcha Tin', status: 'Cancelled', freq: 'Every 30 days', nextDate: 'N/A', price: '$38.00' },
+        { id: 'SUB-1005', customer: 'Hannah Abbott', email: 'hannah.a@example.co', product: 'Sleep Magnesium Complex', status: 'Queued', freq: 'Every 30 days', nextDate: '2026-12-03', price: '$42.00' },
+        { id: 'SUB-1006', customer: 'Liam OConnor', email: 'liam.oc@example.com', product: 'Daily Greens Powder (30 Servings)', status: 'Active', freq: 'Every 60 days', nextDate: '2026-12-18', price: '$49.00' }
+      ],
+      [
+        { id: 'SUB-1007', customer: 'Chloe Bennett', email: 'chloe.b@example.com', product: 'Probiotic Gut Health', status: 'Cancelled', freq: 'Every 30 days', nextDate: '-', price: '$54.00' },
+        { id: 'SUB-1008', customer: 'Noah Patel', email: 'noah.patel@example.com', product: 'Electrolyte Hydration Pack', status: 'Upcoming', freq: 'Every 30 days', nextDate: '2026-12-01', price: '$29.50' },
+        { id: 'SUB-1009', customer: 'Ava Morales', email: 'ava.m@example.com', product: 'Collagen Peptides Bundle', status: 'Cancelled', freq: 'Every 45 days', nextDate: '-', price: '$89.00' }
+      ]
+    ];
+    let page = 1;
+    function badge(status) {
+      const s = status.toLowerCase();
+      if (s.includes('cancel')) return 'badge badge-cancelled';
+      if (s.includes('active')) return 'badge badge-active';
+      return 'badge badge-upcoming';
+    }
+    function render() {
+      const rows = PAGES[page - 1];
+      document.getElementById('page-indicator').textContent = `Page ${page} of ${PAGES.length} (9 subscriptions)`;
+      document.getElementById('table-mount').innerHTML = `
+        <table class="recharge-table">
+          <thead>
+            <tr>
+              <th><input type="checkbox" /></th>
+              <th>Subscription ID</th>
+              <th>Customer</th>
+              <th>Product</th>
+              <th>Status</th>
+              <th>Frequency</th>
+              <th>Next Charge Date</th>
+              <th>Price</th>
+              <th>...</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${rows.map((r) => `
+              <tr>
+                <td><input type="checkbox" /></td>
+                <td>${r.id}</td>
+                <td>${r.customer}<br /><span style="color:#6b7280;font-size:12px;">${r.email}</span></td>
+                <td>${r.product}</td>
+                <td><span class="${badge(r.status)}">${r.status}</span></td>
+                <td>${r.freq}</td>
+                <td>${r.nextDate}</td>
+                <td>${r.price}</td>
+                <td>•••</td>
+              </tr>
+            `).join('')}
+          </tbody>
+        </table>
+      `;
+      const controls = document.getElementById('page-controls');
+      controls.innerHTML = `
+        <button type="button" id="prev-btn" class="page-btn" ${page <= 1 ? 'disabled' : ''}>Previous</button>
+        <button type="button" id="next-btn" class="page-btn" ${page >= PAGES.length ? 'disabled' : ''}>Next</button>
+      `;
+      document.getElementById('prev-btn').addEventListener('click', () => { if (page > 1) { page -= 1; render(); } });
+      document.getElementById('next-btn').addEventListener('click', () => { if (page < PAGES.length) { page += 1; render(); } });
+    }
+    render();
+  </script>
+</body>
+</html>

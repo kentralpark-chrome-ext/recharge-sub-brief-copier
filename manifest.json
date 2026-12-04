@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Recharge: Churned & Upcoming Subs Bulk Exporter",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Bulk collect and export filtered cancelled, active, and upcoming subscriptions from Recharge Admin to clean TSV and CSV.",
   "icons": {
     "16": "icons/icon16.png",
@@ -14,6 +14,7 @@
   ],
   "host_permissions": [
     "https://admin.rechargeapps.com/*",
+    "https://kentralpark-chrome-ext.github.io/*",
     "https://extensionpay.com/*",
     "https://arcadia-bridge-api.vercel.app/*"
   ],
@@ -24,7 +25,8 @@
   "content_scripts": [
     {
       "matches": [
-        "https://admin.rechargeapps.com/*"
+        "https://admin.rechargeapps.com/*",
+        "https://kentralpark-chrome-ext.github.io/recharge-sub-brief-copier/*"
       ],
       "js": [
         "content.js"

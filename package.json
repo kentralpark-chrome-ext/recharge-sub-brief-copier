@@ -1,10 +1,10 @@
 {
   "name": "recharge-sub-brief-copier",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "private": true,
   "description": "Bulk export filtered cancelled and upcoming subscriptions from Recharge Admin to TSV/CSV.",
   "scripts": {
-    "build": "vite build && vite build --config vite.content.config.js && cp manifest.json dist/manifest.json && mkdir -p dist/icons && cp -r icons/* dist/icons/ 2>/dev/null || true && cd dist && npx bestzip ../recharge-sub-brief-copier-v1.0.0.zip *"
+    "build": "vite build && vite build --config vite.content.config.js && cp manifest.json dist/manifest.json && mkdir -p dist/icons && cp -r icons/* dist/icons/ 2>/dev/null || true && cd dist && npx bestzip ../recharge-sub-brief-copier-v1.0.1.zip *"
   },
   "dependencies": {
     "extpay": "^3.1.0"
